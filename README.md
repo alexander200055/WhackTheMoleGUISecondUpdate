@@ -48,19 +48,3 @@ Below is a line-by-line breakdown of the concurrent logic added to handle indepe
 * **`mostra_talpa(r, c)` & `nascondi_talpa(r, c)`**: Helper functions executed on the main thread that verify `winfo_exists()` before changing button text and colors between `"T"` (active mole) and `"o"` (empty hole).
 * **`esci_dal_gioco()`**: Triggered by the **TORNA AL MENU** button; sets `gioco_attivo = False`, calls `pool.shutdown(wait=False)` to terminate background workers cleanly, and navigates back to `main.py`.
 * **`for _ in range(3): pool.submit(ciclo_talpa)`**: Submits 3 independent tasks into the thread pool to start the game.
-
----
-
-## 🚀 How to Run
-
-1. Make sure **Python 3** is installed on your machine.
-2. Clone the repository and navigate into the project folder:
-   ```bash
-   git clone https://github.com
-   cd your-repo-name
-   ```
-3. Launch the game:
-   ```bash
-   python main.py
-   ```
-ps:added comments inside the code for a better and less confusing explenation
